@@ -1,103 +1,148 @@
-import Image from "next/image";
+import Link from "next/link";
+import Container from "@/components/Container";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main>
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#f5f6f2] to-white">
+        <Container className="py-20 md:py-28">
+          <div className="max-w-3xl">
+            <h1 className="text-4xl font-semibold tracking-tight text-[var(--brand-ink)] md:text-5xl">
+              Tax and Accounting you can trust.
+            </h1>
+            <p className="mt-5 text-lg text-[var(--brand-gray)]">
+              From personal tax returns to small business bookkeeping and payroll, we provide
+              clear guidance and dependable service so you can focus on what matters most.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center rounded-md bg-[var(--brand-accent)] px-5 py-3 text-white shadow-sm hover:brightness-95"
+              >
+                Schedule a Consultation
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex items-center justify-center rounded-md border border-black/10 px-5 py-3 text-[var(--brand-ink)] hover:bg-gray-50"
+              >
+                Explore Services
+              </Link>
+            </div>
+            <p className="mt-6 text-sm text-[color:rgb(60,60,60)]">
+              Serving individuals and businesses in San Francisco, CA.
+            </p>
+          </div>
+        </Container>
+      </section>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      <section>
+        <Container className="py-16">
+          <h2 className="text-2xl font-semibold tracking-tight text-[var(--brand-ink)]">How we help</h2>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                title: "Personal Tax Preparation",
+                desc:
+                  "Accurate, timely returns with proactive deductions and credits guidance.",
+                href: "/services#personal-tax",
+              },
+              {
+                title: "Business Tax & Planning",
+                desc:
+                  "Entity selection, quarterly estimates, and strategies to reduce tax liability.",
+                href: "/services#business-tax",
+              },
+              {
+                title: "Bookkeeping & Payroll",
+                desc:
+                  "Full-service bookkeeping and compliant payroll so your books stay clean.",
+                href: "/services#accounting",
+              },
+              {
+                title: "IRS Representation",
+                desc:
+                  "Audits, back taxes, liens and levies—experienced representation on your side.",
+                href: "/services#tax-problems",
+              },
+              {
+                title: "QuickBooks Support",
+                desc:
+                  "Setup, training, and ongoing support to get the most from QuickBooks.",
+                href: "/services#quickbooks",
+              },
+              {
+                title: "Planning & Advisory",
+                desc:
+                  "Forward-looking tax planning and cash flow analysis for better decisions.",
+                href: "/services#planning",
+              },
+            ].map((card) => (
+              <Link
+                key={card.title}
+                href={card.href}
+                className="group rounded-lg border border-black/10 p-6 transition hover:border-[var(--brand-accent)]/30 hover:bg-[#f5f6f2]"
+              >
+                <h3 className="text-lg font-semibold text-[var(--brand-ink)] group-hover:text-[var(--brand-accent)]">
+                  {card.title}
+                </h3>
+                <p className="mt-2 text-sm text-[color:rgb(60,60,60)]">{card.desc}</p>
+                <span className="mt-4 inline-flex items-center text-sm font-medium text-[var(--brand-accent)]">
+                  Learn more →
+                </span>
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-[#f7f7f5]">
+        <Container className="py-16">
+          <div className="grid gap-10 md:grid-cols-2 md:items-center">
+            <div>
+              <h2 className="text-2xl font-semibold tracking-tight text-[var(--brand-ink)]">
+                A process built for clarity and confidence
+              </h2>
+              <ul className="mt-6 space-y-3 text-[var(--brand-gray)]">
+                <li>• Discovery call to understand your needs</li>
+                <li>• Secure document sharing via our client portal</li>
+                <li>• Transparent pricing before we begin</li>
+                <li>• Timely delivery and year-round support</li>
+              </ul>
+              <div className="mt-6">
+                <Link href="/contact" className="text-[var(--brand-accent)] hover:underline">
+                  Get started →
+                </Link>
+              </div>
+            </div>
+            <div className="rounded-xl border border-black/10 bg-white p-6 shadow-sm">
+              <blockquote className="text-[var(--brand-ink)]/90">
+                “Nothing strikes fear like an IRS letter. AccounTax helped me navigate an audit with
+                professionalism and ease. Highly recommend.”
+              </blockquote>
+              <p className="mt-4 text-sm text-gray-600">— Small Business Owner, San Francisco</p>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section>
+        <Container className="py-16 text-center">
+          <h2 className="text-2xl font-semibold tracking-tight text-[var(--brand-ink)]">
+            Ready to feel confident about your taxes?
+          </h2>
+          <p className="mt-3 text-[var(--brand-gray)]">
+            Contact us to schedule a consultation. We’ll listen first, then outline a clear plan.
+          </p>
+          <div className="mt-6">
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center rounded-md bg-[var(--brand-accent)] px-5 py-3 text-white shadow-sm hover:brightness-95"
+            >
+              Contact Us
+            </Link>
+          </div>
+        </Container>
+      </section>
+    </main>
   );
 }
